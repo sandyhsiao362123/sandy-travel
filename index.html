@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>沖繩 5天4夜 復古旅遊手冊 (1/31–2/4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      /* 香港復古色系 (Default) */
+      --bg: #F5EBD8;
+      --bg-pattern: rgba(27, 77, 62, 0.05);
+      --card: #FFFDF8;
+      --primary: #1B4D3E;       /* 復古墨綠 */
+      --primary-light: #2D6F5B;
+      --accent: #C84B31;        /* 霓虹磚紅 */
+      --accent2: #E6A23C;       /* 琥珀黃 */
+      --text: #2C241E;
+      --muted: #7A6B5D;
+      --border: #1B4D3E;
+      --shadow: 4px 4px 0px #1B4D3E;
+      --shadow-sm: 2px 2px 0px #1B4D3E;
+    }
+
+    body.theme-okinawa {
+      --bg: #EBF5F8;
+      --bg-pattern: rgba(0, 119, 182, 0.06);
+      --card: #FFFFFF;
+      --primary: #0077B6;
+      --primary-light: #0096C7;
+      --accent: #FF6B6B;
+      --accent2: #FFD166;
+      --text: #1D3557;
+      --muted: #5C7C99;
+      --border: #0077B6;
+      --shadow: 4px 4px 0px #0077B6;
+      --shadow-sm: 2px 2px 0px #0077B6;
+    }
+
+    body.theme-matcha {
+      --bg: #F2F4EB;
+      --bg-pattern: rgba(92, 118, 80, 0.06);
+      --card: #FFFEF9;
+      --primary: #556B2F;
+      --primary-light: #708A42;
+      --accent: #D48166;
+      --accent2: #E9C46A;
+      --text: #2F3626;
+      --muted: #6E7563;
+      --border: #556B2F;
+      --shadow: 4px 4px 0px #556B2F;
+      --shadow-sm: 2px 2px 0px #556B2F;
+    }
+
+    body.theme-sakura {
+      --bg: #FDF2F4;
+      --bg-pattern: rgba(181, 101, 118, 0.06);
+      --card: #FFFFFF;
+      --primary: #B56576;
+      --primary-light: #D18394;
+      --accent: #E56B6F;
+      --accent2: #EAAC8B;
+      --text: #3D2C31;
+      --muted: #846A71;
+      --border: #B56576;
+      --shadow: 4px 4px 0px #B56576;
+      --shadow-sm: 2px 2px 0px #B56576;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-pattern) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      color: var(--text);
+      padding-bottom: 90px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--primary);
+      color: #FFFDF8;
+      padding: 16px 16px 14px;
+      border-bottom: 3px solid var(--text);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+    }
+    .theme-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .theme-dot:hover { transform: scale(1.15); }
+
+    /* Tabs */
+    .tabs-wrap {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs-wrap::-webkit-scrollbar { display: none; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 14px;
+      border: 2.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cute Hand-drawn Cards */
+    .card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin: 0 0 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1.5px solid var(--text);
+      background: var(--accent2);
+      color: var(--text);
+    }
+    .badge-red { background: var(--accent); color: #fff; }
+    .badge-green { background: var(--primary); color: #fff; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 1.35rem; font-weight: 900; color: var(--primary); margin-top: 4px; }
+    .stat-val.accent { color: var(--accent); }
+
+    /* Day Selector */
+    .day-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .day-pill {
+      font-family: inherit;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .day-pill.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Timeline */
+    .timeline-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: var(--bg);
+      align-items: flex-start;
+    }
+    .tl-time {
+      min-width: 82px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: #fff;
+      background: var(--primary);
+      padding: 5px 8px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1.5px solid var(--text);
+    }
+    .tl-body { flex: 1; }
+    .tl-title { font-weight: 900; font-size: 1rem; margin: 0 0 4px; }
+    .tl-meta { font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    input, select, textarea {
+      font-family: inherit;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    .btn {
+      font-family: inherit;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--text);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); }
+    .btn-sm { padding: 4px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 8px; border-bottom: 1.5px dashed var(--border); text-align: left; }
+    th { background: var(--bg); color: var(--primary); font-weight: 900; }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .check-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+    .check-left input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary); }
+    .check-done { text-decoration: line-through; opacity: 0.55; }
+
+    /* Progress bar */
+    .progress-bar {
+      width: 100%;
+      height: 16px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent2);
+      transition: width 0.3s ease;
+    }
+
+    /* Polaroid Grid */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .polaroid {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 10px 14px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: transform 0.2s;
+    }
+    .polaroid:hover { transform: rotate(-1deg) scale(1.02); }
+    .polaroid-img {
+      width: 100%;
+      height: 130px;
+      background: var(--bg);
+      border-radius: 6px;
+      border: 1.5px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 2rem;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .polaroid-img img { width: 100%; height: 100%; object-fit: cover; }
+    .stamp {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--accent);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      transform: rotate(-14deg);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .polaroid-title { font-weight: 900; font-size: 0.9rem; margin: 0 0 4px; }
+    .polaroid-note { font-size: 0.75rem; color: var(--muted); margin: 0 0 8px; }
+    .polaroid-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Note box */
+    .callout {
+      background: var(--bg);
+      border-left: 5px solid var(--accent2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+    .empty-msg { text-align: center; color: var(--muted); padding: 16px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🌺 沖繩 5天4夜 復古旅遊手冊</h1>
+        <p>1/31(日) – 2/4(四) ｜ 4 位成人 ｜ 可儲存本機資料</p>
+      </div>
+      <div class="theme-switcher" title="切換主題色系">
+        <span style="font-size:0.75rem;font-weight:700;">色系</span>
+        <div class="theme-dot" style="background:#1B4D3E;" onclick="setTheme('')" title="香港復古"></div>
+        <div class="theme-dot" style="background:#0077B6;" onclick="setTheme('theme-okinawa')" title="沖繩海島"></div>
+        <div class="theme-dot" style="background:#556B2F;" onclick="setTheme('theme-matcha')" title="日系抹茶"></div>
+        <div class="theme-dot" style="background:#B56576;" onclick="setTheme('theme-sakura')" title="復古櫻花"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('flight', this)">✈️ 航班住宿</button>
+      <button class="tab-btn" onclick="showTab('summary', this)">💰 總支出結算</button>
+      <button class="tab-btn" onclick="showTab('itinerary', this)">📅 每日行程</button>
+      <button class="tab-btn" onclick="showTab('expense', this)">🧾 記帳</button>
+      <button class="tab-btn" onclick="showTab('packing', this)">🧳 行李準備</button>
+      <button class="tab-btn" onclick="showTab('spots', this)">📸 打卡照片牆</button>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- 1. 航班住宿 -->
+    <section id="tab-flight" class="section active">
+      <div class="card">
+        <h2 class="card-title">✈️ 航班資訊與機票費用</h2>
+        <div class="grid-2">
+          <div class="stat-box" style="text-align:left;">
+            <span class="badge badge-green">去程 1/31 (日)</span>
+            <h3 style="margin:8px 0 4px;">抵達那霸機場 (OKA)</h3>
+            <p style="margin:0;font-size:0.9rem;">🕒 預計抵達：<strong>17:10</strong></p>
+            <p style="margin:4px 0 0;font-size:0.82rem;color:var(--muted);">交通：單軌電車 那霸機場 → 美榮橋站 (約20分)</p>
+          </div>
+          <div class="stat-box" style="text-align:left;">
+            <span class="badge badge-red">回程 2/4 (四)</span>
+            <h3 style="margin:8px 0 4px;">那霸機場 (OKA) 起飛</h3>
+            <p style="margin:0;font-size:0.9rem;">🕒 抵達機場：<strong>15:00</strong> ｜ 起飛：<strong>18:10–18:50</strong></p>
+            <p style="margin:4px 0 0;font-size:0.82rem;color:var(--muted);">提醒：最後採購豬肉蛋飯糰與伴手禮</p>
+          </div>
+        </div>
+        <div class="callout">
+          💰 <strong>4人機票總計：</strong> NT$ 41,000（每人 NT$ 10,250）
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🚗 時代租車 (Times Car Rental)</h2>
+        <p style="margin:4px 0;font-size:0.92rem;"><strong>取車：</strong> 2/1(一) 09:00–09:30 ｜ 時代租車 美榮橋站前店（步行約6分鐘）</p>
+        <p style="margin:4px 0;font-size:0.92rem;"><strong>還車：</strong> 2/3(三) 18:00</p>
+        <p style="margin:4px 0;font-size:0.92rem;"><strong>租車費用：</strong> NT$ 5,479</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🏨 4晚住宿明細</h2>
+        <div class="grid-2">
+          <div class="stat-box" style="text-align:left;">
+            <span class="badge">Day 1 ｜ 1/31 (日)</span>
+            <h3 style="margin:6px 0 4px;">那霸久茂地里士滿酒店</h3>
+            <p style="margin:0;font-size:0.85rem;">房型：雙人房 × 2<br>費用：<strong>NT$ 5,676</strong></p>
+          </div>
+          <div class="stat-box" style="text-align:left;">
+            <span class="badge">Day 2 ｜ 2/1 (一)</span>
+            <h3 style="margin:6px 0 4px;">美麗海村旅館</h3>
+            <p style="margin:0;font-size:0.85rem;">房型：四人房（免費停車場）<br>費用：<strong>NT$ 3,415</strong></p>
+          </div>
+          <div class="stat-box" style="text-align:left;">
+            <span class="badge">Day 3 ｜ 2/2 (二)</span>
+            <h3 style="margin:6px 0 4px;">雷克沖繩北谷溫泉度假村</h3>
+            <p style="margin:0;font-size:0.85rem;">房型：四人房（近美國村）<br>費用：<strong>NT$ 9,000</strong></p>
+          </div>
+          <div class="stat-box" style="text-align:left;">
+            <span class="badge">Day 4 ｜ 2/3 (三)</span>
+            <h3 style="margin:6px 0 4px;">東橫INN 沖繩那霸國際通美榮橋站</h3>
+            <p style="margin:0;font-size:0.85rem;">房型：雙人房 × 2<br>費用：<strong>NT$ 5,558</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 總支出結算 -->
+    <section id="tab-summary" class="section">
+      <div class="card">
+        <h2 class="card-title">💰 旅遊總支出與個人分攤（連動記帳）</h2>
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-label">目前記帳總額 (NT$)</div>
+            <div class="stat-val accent" id="sum-total">NT$ 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">平均每人分攤 (÷4)</div>
+            <div class="stat-val" id="sum-per-person">NT$ 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">待確認項目</div>
+            <div class="stat-val" style="font-size:1rem;padding-top:6px;">海邦丸、國際通晚餐</div>
+          </div>
+        </div>
+        <div style="max-width:340px;margin:18px auto 6px;">
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">👥 4位旅伴代墊結算</h2>
+        <div id="member-settlement" class="grid-2"></div>
+        <div class="callout">
+          💡 <strong>附檔原表總花費參考：</strong> NT$ 86,818（含機票、住宿、租車及部分餐飲門票，不含現場待確認項目如海人料理海邦丸、屋台村晚餐等）。
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 每日行程 -->
+    <section id="tab-itinerary" class="section">
+      <div class="day-pills" id="day-pills"></div>
+      <div class="card">
+        <h2 class="card-title" id="itinerary-title">📅 Day 1</h2>
+        <div id="itinerary-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. 記帳 -->
+    <section id="tab-expense" class="section">
+      <div class="card">
+        <h2 class="card-title">➕ 新增花費明細</h2>
+        <div class="form-grid">
+          <input type="text" id="exp-date" placeholder="日期 (例: 2/1)" value="2/1" />
+          <input type="text" id="exp-item" placeholder="項目名稱" />
+          <select id="exp-cat">
+            <option value="交通/機票">交通/機票</option>
+            <option value="住宿">住宿</option>
+            <option value="餐飲">餐飲</option>
+            <option value="門票">門票</option>
+            <option value="伴手禮">伴手禮</option>
+            <option value="其他">其他</option>
+          </select>
+          <input type="number" id="exp-amount" placeholder="金額" />
+          <select id="exp-curr">
+            <option value="TWD">台幣 (TWD)</option>
+            <option value="JPY">日圓 (JPY ≈0.21)</option>
+          </select>
+          <select id="exp-payer">
+            <option value="旅伴A">旅伴A</option>
+            <option value="旅伴B">旅伴B</option>
+            <option value="旅伴C">旅伴C</option>
+            <option value="旅伴D">旅伴D</option>
+          </select>
+        </div>
+        <button class="btn" onclick="addExpense()">＋ 新增這筆花費</button>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:8px;">※ 資料會自動儲存在此瀏覽器；若要清除重設可點：<a href="javascript:void(0)" onclick="resetAllData()" style="color:var(--accent);">恢復預設資料</a></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🧾 花費明細表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>項目</th>
+                <th>分類</th>
+                <th>金額</th>
+                <th>付款人</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="expense-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 行李準備 -->
+    <section id="tab-packing" class="section">
+      <div class="card">
+        <h2 class="card-title">🧳 行李準備清單</h2>
+        <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;">
+          <span>準備進度</span>
+          <span id="pack-progress-text">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="pack-progress-fill" style="width:0%;"></div></div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <input type="text" id="pack-input" placeholder="新增行李項目（例如：行動電源、太陽眼鏡）" />
+          <button class="btn btn-primary" onclick="addPacking()">新增</button>
+        </div>
+        <div id="packing-list"></div>
+      </div>
+    </section>
+
+    <!-- 6. 打卡照片牆 -->
+    <section id="tab-spots" class="section">
+      <div class="card">
+        <h2 class="card-title">📸 必拍景點 ＆ 美食打卡牆</h2>
+        <p style="font-size:0.84rem;color:var(--muted);margin:0 0 12px;">點擊「打卡」蓋上復古印章，也可以上傳手機裡的照片存成拍立得紀念！（圖片會自動壓縮保存於本機）</p>
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const RATE_JPY = 0.21;
+    const MEMBERS = ['旅伴A', '旅伴B', '旅伴C', '旅伴D'];
+    let chartInstance = null;
+
+    const DEFAULT_EXPENSES = [
+      { id: 1, date: '1/31', item: '去回程機票 (4人)', cat: '交通/機票', amount: 41000, curr: 'TWD', payer: '旅伴A' },
+      { id: 2, date: '1/31', item: '晚餐：一心壽喜燒', cat: '餐飲', amount: 5000, curr: 'TWD', payer: '旅伴B' },
+      { id: 3, date: '1/31', item: '那霸久茂地里士滿酒店 (雙人x2)', cat: '住宿', amount: 5676, curr: 'TWD', payer: '旅伴A' },
+      { id: 4, date: '2/1', item: '時代租車 (2/1-2/3)', cat: '交通/機票', amount: 5479, curr: 'TWD', payer: '旅伴C' },
+      { id: 5, date: '2/1', item: '萬座毛門票', cat: '門票', amount: 80, curr: 'TWD', payer: '旅伴C' },
+      { id: 6, date: '2/1', item: '午餐：岸本食堂', cat: '餐飲', amount: 830, curr: 'TWD', payer: '旅伴D' },
+      { id: 7, date: '2/1', item: '美麗海水族館門票', cat: '門票', amount: 1600, curr: 'TWD', payer: '旅伴B' },
+      { id: 8, date: '2/1', item: '美麗海村旅館 (四人房)', cat: '住宿', amount: 3415, curr: 'TWD', payer: '旅伴A' },
+      { id: 9, date: '2/2', item: '古宇利海洋館門票', cat: '門票', amount: 1280, curr: 'TWD', payer: '旅伴D' },
+      { id: 10, date: '2/2', item: '午餐：古宇利蝦蝦飯', cat: '餐飲', amount: 1200, curr: 'TWD', payer: '旅伴C' },
+      { id: 11, date: '2/2', item: '晚餐：塔可飯咖啡', cat: '餐飲', amount: 800, curr: 'TWD', payer: '旅伴B' },
+      { id: 12, date: '2/2', item: '雷克沖繩北谷溫泉度假村 (四人房)', cat: '住宿', amount: 9000, curr: 'TWD', payer: '旅伴A' },
+      { id: 13, date: '2/3', item: '沖繩世界・玉泉洞門票', cat: '門票', amount: 1600, curr: 'TWD', payer: '旅伴C' },
+      { id: 14, date: '2/3', item: '首里城門票', cat: '門票', amount: 800, curr: 'TWD', payer: '旅伴D' },
+      { id: 15, date: '2/3', item: '東橫INN 美榮橋站 (雙人x2)', cat: '住宿', amount: 5558, curr: 'TWD', payer: '旅伴A' },
+      { id: 16, date: '2/4', item: '午餐：燒肉本部牧場 國際通店', cat: '餐飲', amount: 3500, curr: 'TWD', payer: '旅伴B' }
+    ];
+
+    const ITINERARY_DATA = [
+      {
+        day: 'Day 1', date: '1/31(日)', stay: '那霸久茂地里士滿酒店（雙人房×2）',
+        items: [
+          { time: '17:10', title: '抵達那霸機場', transport: '✈️ 飛機', note: '領行李、搭乘沖繩都市單軌電車前往美榮橋站' },
+          { time: '18:30', title: '那霸久茂地里士滿酒店 check-in', transport: '🚝 單軌 20分鐘', note: '可刷西瓜卡 Suica' },
+          { time: '20:00', title: '晚餐：一心壽喜燒', transport: '🚶 步行 16分鐘', note: '需預約｜預計花費 NT$5,000' }
+        ]
+      },
+      {
+        day: 'Day 2', date: '2/1(一)', stay: '美麗海村旅館（四人房）',
+        items: [
+          { time: '08:00-09:00', title: '飯店早餐、退房', transport: '🏨 飯店', note: '' },
+          { time: '09:00-09:30', title: '時代租車取車', transport: '🚶 步行 6分鐘', note: '時代租車 美榮橋站前店｜NT$5,479' },
+          { time: '10:30-11:00', title: '萬座毛', transport: '🚗 車程 1小時', note: '觀賞象鼻岩與壯麗斷崖｜門票100日圓/人' },
+          { time: '12:00-12:40', title: '午餐：岸本食堂', transport: '🚗 車程 1小時', note: '沖繩麵、什錦炊飯｜免費停車' },
+          { time: '13:00-17:00', title: '美麗海水族館', transport: '🚗 車程 12分鐘', note: '黑潮之海、海豚表演、鯨鯊餵食秀｜需買票｜免費停車P7' },
+          { time: '17:30', title: '晚餐：海人料理 海邦丸', transport: '🚗 車程 10分鐘', note: '費用待現場確認' },
+          { time: '晚間', title: '美麗海村旅館 check-in', transport: '🚗 車程 3分鐘', note: '免費酒店停車場' }
+        ]
+      },
+      {
+        day: 'Day 3', date: '2/2(二)', stay: '雷克沖繩北谷溫泉度假村（四人房）',
+        items: [
+          { time: '09:00', title: '飯店退房', transport: '🏨 飯店', note: '早餐自行處理' },
+          { time: '09:30-11:30', title: '古宇利島', transport: '🚗 車程 30分鐘', note: '心形岩、古宇利海洋館｜門票1600日圓/人' },
+          { time: '13:00', title: '午餐：古宇利蝦蝦飯', transport: '🚗 島內移動', note: '奶油蒜味蝦蝦飯｜約NT$300-350/人' },
+          { time: '下午', title: '永旺夢樂城 (AEON Mall)', transport: '🚗 車程 1.2小時', note: 'UNIQLO、GU、3COINS、Loft、DAISO' },
+          { time: '17:30', title: '雷克沖繩北谷溫泉度假村 check-in', transport: '🚗 車程 20分鐘', note: '位於北谷地區' },
+          { time: '18:00', title: '美國村看夕陽 (18:11)', transport: '🚶 步行 2分鐘', note: '散步拍照好時機' },
+          { time: '晚餐', title: '晚餐：塔可飯咖啡', transport: '🚶 美國村內', note: '歐姆蛋塔可飯｜約NT$200-250/人' }
+        ]
+      },
+      {
+        day: 'Day 4', date: '2/3(三)', stay: '東橫INN 沖繩那霸國際通美榮橋站（雙人房×2）',
+        items: [
+          { time: '08:00-09:00', title: '飯店早餐、退房', transport: '🏨 飯店', note: '' },
+          { time: '10:00-13:00', title: '沖繩世界、玉泉洞', transport: '🚗 車程 40分鐘', note: '鐘乳石洞與琉球文化村｜需買票2000日圓' },
+          { time: '午餐', title: '午餐：Nanto屋', transport: '📍 園區內', note: '' },
+          { time: '14:15-15:45', title: '首里城', transport: '🚗 車程 40分鐘', note: '正殿內參觀需預約(12/1)｜門票1000日圓/人' },
+          { time: '16:15-17:00', title: '波上宮、波之上海灘', transport: '🚗 車程 25分鐘', note: '懸崖上的神社與海灘' },
+          { time: '17:10', title: '東橫INN check-in', transport: '🚗 車程 10分鐘', note: '雙人房×2' },
+          { time: '18:00', title: '時代租車還車', transport: '🚗 市區', note: '歸還車輛' },
+          { time: '晚餐', title: '晚餐：國際通 屋台村居酒屋', transport: '🚶 步行', note: '費用現場決定' }
+        ]
+      },
+      {
+        day: 'Day 5', date: '2/4(四)', stay: '溫暖的家',
+        items: [
+          { time: '08:00-09:00', title: '飯店早餐', transport: '🏨 飯店', note: '' },
+          { time: '09:00-14:00', title: '國際通、牧志市場逛街', transport: '🚶 步行', note: '採購藥妝、黑糖、伴手禮' },
+          { time: '點心', title: '福助玉子燒 (市場本通店)', transport: '🚶 市場內', note: '厚切玉子燒與玉子燒飯糰' },
+          { time: '午餐', title: '燒肉本部牧場 國際通店', transport: '🚶 國際通', note: '需預約｜午間套餐｜NT$3,500' },
+          { time: '15:00', title: '抵達那霸機場', transport: '🚝 單軌電車', note: '買豬肉蛋飯糰與最後伴手禮' },
+          { time: '18:10-18:50', title: '搭機回程', transport: '✈️ 飛機', note: '平安回家！' }
+        ]
+      }
+    ];
+
+    const DEFAULT_PACKING = [
+      { id: 1, text: '護照（效期6個月以上）', done: false },
+      { id: 2, text: '台灣駕照正本 ＋ 日文譯本（租車必備）', done: false },
+      { id: 3, text: 'eSIM / 漫遊網卡', done: false },
+      { id: 4, text: '西瓜卡 Suica / 信用卡 / 日圓現金', done: false },
+      { id: 5, text: '行動電源、充電線', done: false },
+      { id: 6, text: '冬天保暖衣物、防風外套（海邊風大）', done: false },
+      { id: 7, text: '常備藥品與個人盥洗用品', done: false }
+    ];
+
+    const DEFAULT_SPOTS = [
+      { id: 1, title: '一心壽喜燒', note: 'Day 1 晚餐', emoji: '🍲', checked: false, img: '' },
+      { id: 2, title: '萬座毛象鼻岩', note: 'Day 2 景點', emoji: '🐘', checked: false, img: '' },
+      { id: 3, title: '岸本食堂', note: 'Day 2 沖繩麵', emoji: '🍜', checked: false, img: '' },
+      { id: 4, title: '美麗海水族館', note: 'Day 2 鯨鯊', emoji: '🦈', checked: false, img: '' },
+      { id: 5, title: '海人料理 海邦丸', note: 'Day 2 晚餐', emoji: '🐟', checked: false, img: '' },
+      { id: 6, title: '古宇利島心形岩', note: 'Day 3 景點', emoji: '💗', checked: false, img: '' },
+      { id: 7, title: '古宇利蝦蝦飯', note: 'Day 3 午餐', emoji: '🍤', checked: false, img: '' },
+      { id: 8, title: '美國村夕陽', note: 'Day 3 18:11', emoji: '🌅', checked: false, img: '' },
+      { id: 9, title: '塔可飯咖啡', note: 'Day 3 晚餐', emoji: '🌮', checked: false, img: '' },
+      { id: 10, title: '玉泉洞鐘乳石', note: 'Day 4 景點', emoji: '🪨', checked: false, img: '' },
+      { id: 11, title: '首里城 & 波上宮', note: 'Day 4 景點', emoji: '⛩️', checked: false, img: '' },
+      { id: 12, title: '福助玉子燒', note: 'Day 5 點心', emoji: '🍳', checked: false, img: '' },
+      { id: 13, title: '燒肉本部牧場', note: 'Day 5 午餐', emoji: '🥩', checked: false, img: '' }
+    ];
+
+    let expenses = JSON.parse(localStorage.getItem('okinawa_exp')) || DEFAULT_EXPENSES;
+    let packings = JSON.parse(localStorage.getItem('okinawa_pack')) || DEFAULT_PACKING;
+    let spots = JSON.parse(localStorage.getItem('okinawa_spots')) || DEFAULT_SPOTS;
+
+    function saveAll() {
+      localStorage.setItem('okinawa_exp', JSON.stringify(expenses));
+      localStorage.setItem('okinawa_pack', JSON.stringify(packings));
+      localStorage.setItem('okinawa_spots', JSON.stringify(spots));
+    }
+
+    function setTheme(themeClass) {
+      document.body.className = themeClass;
+      localStorage.setItem('okinawa_theme', themeClass);
+      renderSummary();
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+      if (id === 'summary') renderSummary();
+    }
+
+    function renderDayPills() {
+      const wrap = document.getElementById('day-pills');
+      wrap.innerHTML = '';
+      ITINERARY_DATA.forEach((d, idx) => {
+        const b = document.createElement('button');
+        b.className = 'day-pill' + (idx === 0 ? ' active' : '');
+        b.textContent = d.day + ' ' + d.date;
+        b.onclick = () => {
+          document.querySelectorAll('.day-pill').forEach(p => p.classList.remove('active'));
+          b.classList.add('active');
+          renderItinerary(idx);
+        };
+        wrap.appendChild(b);
+      });
+      renderItinerary(0);
+    }
+
+    function renderItinerary(idx) {
+      const d = ITINERARY_DATA[idx];
+      document.getElementById('itinerary-title').textContent = `📅 ${d.day} (${d.date}) ｜ 住宿：${d.stay}`;
+      const list = document.getElementById('itinerary-list');
+      list.innerHTML = d.items.map(it => `
+        <div class="timeline-item">
+          <div class="tl-time">${it.time}</div>
+          <div class="tl-body">
+            <div class="tl-title">${it.title}</div>
+            <div class="tl-meta">
+              <span class="badge">${it.transport}</span>
+              ${it.note ? `<span>📝 ${it.note}</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderExpenses() {
+      const tbody = document.getElementById('expense-tbody');
+      tbody.innerHTML = expenses.map(e => {
+        const twd = e.curr === 'JPY' ? Math.round(e.amount * RATE_JPY) : e.amount;
+        const disp = e.curr === 'JPY' ? `¥${e.amount.toLocaleString()} (≈$${twd.toLocaleString()})` : `NT$${twd.toLocaleString()}`;
+        return `
+          <tr>
+            <td>${e.date}</td>
+            <td><strong>${e.item}</strong></td>
+            <td><span class="badge">${e.cat}</span></td>
+            <td>${disp}</td>
+            <td>${e.payer}</td>
+            <td><button class="btn btn-sm" onclick="delExpense(${e.id})">刪除</button></td>
+          </tr>
+        `;
+      }).join('');
+      renderSummary();
+    }
+
+    function addExpense() {
+      const date = document.getElementById('exp-date').value.trim() || '1/31';
+      const item = document.getElementById('exp-item').value.trim();
+      const cat = document.getElementById('exp-cat').value;
+      const amount = Number(document.getElementById('exp-amount').value);
+      const curr = document.getElementById('exp-curr').value;
+      const payer = document.getElementById('exp-payer').value;
+      if (!item || !amount) return alert('請輸入項目名稱與金額');
+      expenses.push({ id: Date.now(), date, item, cat, amount, curr, payer });
+      saveAll();
+      document.getElementById('exp-item').value = '';
+      document.getElementById('exp-amount').value = '';
+      renderExpenses();
+    }
+
+    function delExpense(id) {
+      expenses = expenses.filter(e => e.id !== id);
+      saveAll();
+      renderExpenses();
+    }
+
+    function renderSummary() {
+      let total = 0;
+      const byCat = {};
+      const byMember = {};
+      MEMBERS.forEach(m => byMember[m] = 0);
+
+      expenses.forEach(e => {
+        const twd = e.curr === 'JPY' ? Math.round(e.amount * RATE_JPY) : Number(e.amount);
+        total += twd;
+        byCat[e.cat] = (byCat[e.cat] || 0) + twd;
+        byMember[e.payer] = (byMember[e.payer] || 0) + twd;
+      });
+
+      const perPerson = Math.round(total / 4);
+      document.getElementById('sum-total').textContent = 'NT$ ' + total.toLocaleString();
+      document.getElementById('sum-per-person').textContent = 'NT$ ' + perPerson.toLocaleString();
+
+      const ms = document.getElementById('member-settlement');
+      ms.innerHTML = MEMBERS.map(m => {
+        const paid = byMember[m] || 0;
+        const diff = paid - perPerson;
+        const diffText = diff >= 0 ? `<span style="color:var(--primary);font-weight:900;">應收回 $${diff.toLocaleString()}</span>` : `<span style="color:var(--accent);font-weight:900;">需補繳 $${Math.abs(diff).toLocaleString()}</span>`;
+        return `
+          <div class="stat-box" style="text-align:left;">
+            <strong>${m}</strong> ｜ 已墊付 NT$${paid.toLocaleString()}<br>
+            <span style="font-size:0.85rem;">${diffText}</span>
+          </div>
+        `;
+      }).join('');
+
+      const ctx = document.getElementById('expenseChart');
+      if (!ctx) return;
+      if (chartInstance) chartInstance.destroy();
+      const styles = getComputedStyle(document.body);
+      chartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(byCat),
+          datasets: [{
+            data: Object.values(byCat),
+            backgroundColor: ['#1B4D3E', '#C84B31', '#E6A23C', '#5C7C99', '#8E6C88', '#708A42'],
+            borderWidth: 2,
+            borderColor: '#FFFDF8'
+          }]
+        },
+        options: {
+          plugins: {
+            legend: { position: 'bottom' }
+          }
+        }
+      });
+    }
+
+    function renderPacking() {
+      const wrap = document.getElementById('packing-list');
+      const doneCount = packings.filter(p => p.done).length;
+      const pct = packings.length ? Math.round((doneCount / packings.length) * 100) : 0;
+      document.getElementById('pack-progress-text').textContent = `${pct}% (${doneCount}/${packings.length})`;
+      document.getElementById('pack-progress-fill').style.width = pct + '%';
+
+      wrap.innerHTML = packings.map(p => `
+        <div class="check-item">
+          <div class="check-left">
+            <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePacking(${p.id})" />
+            <span class="${p.done ? 'check-done' : ''}">${p.text}</span>
+          </div>
+          <button class="btn btn-sm" onclick="delPacking(${p.id})">刪除</button>
+        </div>
+      `).join('');
+    }
+
+    function addPacking() {
+      const val = document.getElementById('pack-input').value.trim();
+      if (!val) return;
+      packings.push({ id: Date.now(), text: val, done: false });
+      saveAll();
+      document.getElementById('pack-input').value = '';
+      renderPacking();
+    }
+
+    function togglePacking(id) {
+      const p = packings.find(x => x.id === id);
+      if (p) p.done = !p.done;
+      saveAll();
+      renderPacking();
+    }
+
+    function delPacking(id) {
+      packings = packings.filter(x => x.id !== id);
+      saveAll();
+      renderPacking();
+    }
+
+    function renderSpots() {
+      const grid = document.getElementById('polaroid-grid');
+      grid.innerHTML = spots.map(s => `
+        <div class="polaroid">
+          <div class="polaroid-img">
+            ${s.img ? `<img src="${s.img}" alt="${s.title}" />` : s.emoji}
+            ${s.checked ? `<div class="stamp">已打卡</div>` : ''}
+          </div>
+          <div class="polaroid-title">${s.title}</div>
+          <div class="polaroid-note">${s.note}</div>
+          <div class="polaroid-actions">
+            <button class="btn btn-sm btn-primary" onclick="toggleSpot(${s.id})">${s.checked ? '取消打卡' : '✓ 打卡'}</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              📷 照片
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadSpotImg(event, ${s.id})" />
+            </label>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSpot(id) {
+      const s = spots.find(x => x.id === id);
+      if (s) s.checked = !s.checked;
+      saveAll();
+      renderSpots();
+    }
+
+    function uploadSpotImg(event, id) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 400;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const s = spots.find(x => x.id === id);
+          if (s) {
+            s.img = canvas.toDataURL('image/jpeg', 0.72);
+            s.checked = true;
+          }
+          saveAll();
+          renderSpots();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('確定要清除所有自訂修改，恢復預設行程與明細嗎？')) return;
+      localStorage.removeItem('okinawa_exp');
+      localStorage.removeItem('okinawa_pack');
+      localStorage.removeItem('okinawa_spots');
+      expenses = [...DEFAULT_EXPENSES];
+      packings = [...DEFAULT_PACKING];
+      spots = [...DEFAULT_SPOTS];
+      saveAll();
+      renderExpenses();
+      renderPacking();
+      renderSpots();
+    }
+
+    // Init
+    const savedTheme = localStorage.getItem('okinawa_theme');
+    if (savedTheme) document.body.className = savedTheme;
+    renderDayPills();
+    renderExpenses();
+    renderPacking();
+    renderSpots();
+  </script>
+</body>
+</html>
